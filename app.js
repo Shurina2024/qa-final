@@ -12,9 +12,15 @@ const authRouter = require("./routes/auth");
 
 const app = express();
 
-// 現段階では本番環境での起動を禁止
-if (process.env.NODE_ENV === "production") {
-  throw new Error("公開前の安全性確認が必要です");
+// Vercel環境の判定
+const isVercel = process.env.VERCEL === "1";
+
+if (process.env.NODE_ENV === "production" && !isVercel) {
+  throw new Error("未設定の本番環境です");
+}
+
+if (isVercel) {
+  app.set("trust proxy", 1);
 }
 
 // 環境変数の確認
@@ -61,7 +67,7 @@ app.use(session({
   cookie: {
     httpOnly: true,
     sameSite: "lax",
-    secure: false,
+    secure: isVercel || process.env.NODE_ENV === "production",
     maxAge: 2 * 60 * 60 * 1000
   }
 }));

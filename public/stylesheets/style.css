@@ -1,0 +1,375 @@
+
+:root {
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --background: #F5F7FA;
+  --surface: #FFFFFF;
+  --text: #20243B;
+  --muted: #626779;
+  --border: #DFE3EB;
+  --success: #16866D;
+  --warning: #A16A1B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 24px 64px;
+  background: var(--background);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ナビゲーション */
+
+nav {
+  max-width: 1080px;
+  margin: 0 auto 28px;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+nav > a:first-child {
+  margin-right: auto;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+nav span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+nav form {
+  margin: 0;
+}
+
+nav + hr {
+  display: none;
+}
+
+/* メインコンテンツ */
+
+main {
+  max-width: 960px;
+  margin: 40px auto;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 4vw, 36px);
+  letter-spacing: -0.03em;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+p {
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+main > p {
+  color: var(--muted);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* フォーム */
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  max-width: 100%;
+}
+
+input[type="text"],
+input[type="password"],
+textarea {
+  display: block;
+  width: 100%;
+}
+
+textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+label {
+  font-weight: 600;
+}
+
+form {
+  margin: 16px 0;
+}
+
+main > form[method="GET"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+input[type="search"] {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+/* ボタン */
+
+button {
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+button:hover {
+  background: var(--primary-hover);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+form[action$="/logout"] button {
+  background: #EEF0F5;
+  color: var(--text);
+}
+
+form[action$="/delete"] button {
+  background: #FFF1F2;
+  color: #B42335;
+  border-color: #FECACA;
+}
+
+form[action$="/delete"] button:hover {
+  background: #FFE4E6;
+}
+
+/* 質問・回答カード */
+
+article {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  margin: 16px 0;
+  transition: border-color 0.15s ease;
+}
+
+article:hover {
+  border-color: #B9BCE0;
+}
+
+article h2 a {
+  color: var(--text);
+}
+
+article p {
+  color: var(--muted);
+}
+
+article form {
+  display: inline-block;
+  margin: 6px 8px 6px 0;
+}
+
+article > hr,
+article + hr {
+  display: none;
+}
+
+/* 解決状態 */
+
+.resolved,
+.unresolved {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 12px;
+  margin: 4px;
+}
+
+.resolved {
+  background: #E5F5EE;
+  color: #116B55;
+}
+
+.unresolved {
+  background: #FFF4DF;
+  color: #88550E;
+}
+
+/* ベストアンサー */
+
+article.best-answer {
+  background: #F2FBF6;
+  border: 2px solid #65BD96;
+}
+
+.best-answer strong {
+  color: #116B55;
+}
+
+/* 通知 */
+
+article.unread {
+  border-left: 5px solid var(--primary);
+}
+
+article.unread strong {
+  color: var(--primary);
+}
+
+article.read strong {
+  color: var(--muted);
+}
+
+/* 質問・回答の本文 */
+
+pre {
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 28px 0;
+}
+
+/* ログイン・登録画面 */
+
+body > h1,
+body > form,
+body > p {
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body > form {
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+body > a {
+  display: block;
+  max-width: 480px;
+  margin: 16px auto;
+}
+
+[role="alert"] {
+  color: #B42335;
+  background: #FFF1F2;
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 600px) {
+  body {
+    padding: 16px 14px 40px;
+  }
+
+  nav {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  nav > a:first-child {
+    width: 100%;
+  }
+
+  main {
+    margin: 24px auto;
+  }
+
+  article {
+    padding: 18px;
+  }
+
+  main > form[method="GET"] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  input[type="search"] {
+    flex: auto;
+    width: 100%;
+  }
+}
+
+/* アニメーションを減らす設定への対応 */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none;
+  }
+}

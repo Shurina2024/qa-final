@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>通知</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+
+  <%- include("partials/nav") %>
+
+  <main>
+
+    <h1>通知</h1>
+
+    <p>
+      未読：<%= notifications.filter(n => !n.isRead).length %>件
+    </p>
+
+    <% if (notifications.length === 0) { %>
+      <p>まだ通知がありません。</p>
+    <% } %>
+
+    <% notifications.forEach(n => { %>
+
+      <article class="<%= n.isRead ? 'read' : 'unread' %>">
+
+        <strong><%= n.isRead ? "既読" : "未読" %></strong>
+
+        <p>
+          <%= n.answer.authorName %> さんがあなたの質問に回答しました。
+        </p>
+
+        <h2>
+          <a href="/questions/<%= n.answer.questionId %>">
+            <%= n.answer.question.title %>
+          </a>
+        </h2>
+
+        <p><%= n.answer.content.slice(0, 100) %></p>
+
+        <p>
+          <%= n.createdAt.toLocaleString("ja-JP", {
+            timeZone: "Asia/Tokyo"
+          }) %>
+        </p>
+
+        <form action="/notifications/<%= n.id %>/read" method="POST">
+
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+          <input
+            type="hidden"
+            name="status"
+            value="<%= n.isRead ? 'unread' : 'read' %>"
+          >
+
+          <button type="submit">
+            <%= n.isRead ? "未読に戻す" : "既読にする" %>
+          </button>
+
+        </form>
+
+      </article>
+
+      <hr>
+
+    <% }) %>
+
+    <a href="/">質問一覧に戻る</a>
+
+  </main>
+
+</body>
+</html>

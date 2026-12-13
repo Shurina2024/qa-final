@@ -1,0 +1,24 @@
+
+<nav>
+  <a href="/">Q&Aサイト</a>
+
+  <% if (currentUser) { %>
+    <span><%= currentUser.username %> さん</span>
+
+    <a href="/questions/new">質問する</a>
+    <a href="/notifications">通知</a>
+
+    <form action="/auth/logout" method="POST">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button type="submit">ログアウト</button>
+    </form>
+
+  <% } else { %>
+
+    <a href="/auth/register">新規登録</a>
+    <a href="/auth/login">ログイン</a>
+
+  <% } %>
+</nav>
+
+<hr>

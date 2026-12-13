@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Q&Aサイト</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+
+  <%- include("partials/nav") %>
+
+  <main>
+    <h1>みんなの質問</h1>
+    <p>学生同士で疑問を解決しよう。</p>
+
+    <form action="/" method="GET">
+
+      <input
+        type="search"
+        name="keyword"
+        placeholder="質問を検索"
+        value="<%= keyword %>"
+        maxlength="120"
+      >
+
+      <select name="category" aria-label="カテゴリ">
+        <option value="">すべてのカテゴリ</option>
+
+        <% categories.forEach(c => { %>
+          <option value="<%= c %>" <%= category === c ? "selected" : "" %>>
+            <%= c %>
+          </option>
+        <% }) %>
+
+      </select>
+
+      <select name="status" aria-label="解決状態">
+        <option value="">すべての状態</option>
+        <option value="unresolved" <%= status === "unresolved" ? "selected" : "" %>>
+          未解決
+        </option>
+        <option value="resolved" <%= status === "resolved" ? "selected" : "" %>>
+          解決済み
+        </option>
+      </select>
+
+      <select name="sort" aria-label="並べ替え">
+        <option value="newest" <%= sort === "newest" ? "selected" : "" %>>
+          新着順
+        </option>
+        <option value="answers" <%= sort === "answers" ? "selected" : "" %>>
+          回答が多い順
+        </option>
+      </select>
+
+      <button type="submit">検索</button>
+      <a href="/">リセット</a>
+
+    </form>
+
+    <p><%= questions.length %>件の質問</p>
+
+    <% if (questions.length === 0) { %>
+      <p>該当する質問がありません。</p>
+    <% } %>
+
+    <% questions.forEach(q => { %>
+
+      <article>
+
+        <span><%= q.category %></span>
+        <span class="<%= q.resolved ? 'resolved' : 'unresolved' %>">
+          <%= q.resolved ? "解決済み" : "未解決" %>
+        </span>
+
+        <h2>
+          <a href="/questions/<%= q.id %>">
+            <%= q.title %>
+          </a>
+        </h2>
+
+        <p><%= q.content.slice(0, 100) %></p>
+        <p>投稿者：<%= q.authorName %></p>
+        <p>回答：<%= q._count.answers %>件</p>
+
+        <p>
+          <%= q.createdAt.toLocaleString("ja-JP", {
+            timeZone: "Asia/Tokyo"
+          }) %>
+        </p>
+
+        <hr>
+
+      </article>
+
+    <% }) %>
+
+  </main>
+
+</body>
+</html>

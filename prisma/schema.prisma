@@ -1,0 +1,103 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ユーザー
+model User {
+  id            Int            @id @default(autoincrement())
+  username      String         @unique
+  passwordHash  String
+  createdAt     DateTime       @default(now())
+  questions     Question[]
+  answers       Answer[]
+  likes         Like[]
+  notifications Notification[]
+}
+
+// 質問
+model Question {
+  id           Int      @id @default(autoincrement())
+  title        String
+  content      String
+  authorName   String
+  category     String
+  resolved     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  userId       Int
+  user         User     @relation(fields: [userId], references: [id])
+
+  answers      Answer[] @relation("QuestionAnswers")
+
+  bestAnswerId Int?     @unique
+  bestAnswer   Answer?  @relation("BestAnswer", fields: [bestAnswerId], references: [id], onDelete: SetNull)
+}
+
+// 回答
+model Answer {
+  id            Int      @id @default(autoincrement())
+  content       String
+  authorName    String
+  createdAt     DateTime @default(now())
+
+  userId        Int
+  user          User     @relation(fields: [userId], references: [id])
+
+  questionId    Int
+  question      Question @relation("QuestionAnswers", fields: [questionId], references: [id], onDelete: Cascade)
+
+  bestAnswerFor Question? @relation("BestAnswer")
+  likes         Like[]
+  notifications Notification[]
+}
+
+// いいね
+model Like {
+  userId    Int
+  answerId  Int
+  createdAt DateTime @default(now())
+
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  answer    Answer @relation(fields: [answerId], references: [id], onDelete: Cascade)
+
+  @@id([userId, answerId])
+}
+
+// 通知
+model Notification {
+  id        Int      @id @default(autoincrement())
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  answerId  Int
+  answer    Answer  @relation(fields: [answerId], references: [id], onDelete: Cascade)
+}
+
+// ログイン状態の保存
+model Session {
+  sid    String   @id @db.VarChar
+  sess   Json     @db.Json
+  expire DateTime @db.Timestamp(6)
+
+  @@index([expire], map: "IDX_session_expire")
+  @@map("session")
+}
+
+// 連続アクセスの制限
+model RateLimit {
+  key       String   @id
+  count     Int
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}

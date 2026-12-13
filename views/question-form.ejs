@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= question ? "質問を編集" : "質問する" %></title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+
+  <%- include("partials/nav") %>
+
+  <main>
+
+    <h1><%= question ? "質問を編集" : "質問する" %></h1>
+
+    <form
+      action="<%= question ? '/questions/' + question.id + '/edit' : '/questions' %>"
+      method="POST"
+    >
+
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <p>
+        投稿者：<%= question ? question.authorName : currentUser.username %>
+      </p>
+
+      <p><label for="title">タイトル</label></p>
+
+      <input
+        id="title"
+        name="title"
+        type="text"
+        maxlength="120"
+        value="<%= question ? question.title : '' %>"
+        required
+      >
+
+      <p><label for="category">カテゴリ</label></p>
+
+      <select id="category" name="category" required>
+
+        <% categories.forEach(c => { %>
+          <option value="<%= c %>" <%= question && question.category === c ? "selected" : "" %>>
+            <%= c %>
+          </option>
+        <% }) %>
+
+      </select>
+
+      <p><label for="content">質問内容</label></p>
+
+      <textarea
+        id="content"
+        name="content"
+        rows="10"
+        maxlength="5000"
+        required
+      ><%= question ? question.content : "" %></textarea>
+
+      <p>
+        <button type="submit">
+          <%= question ? "更新する" : "投稿する" %>
+        </button>
+      </p>
+
+    </form>
+
+    <a href="/">一覧に戻る</a>
+
+  </main>
+
+</body>
+</html>

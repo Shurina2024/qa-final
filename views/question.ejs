@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= question.title %></title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+  <script src="/javascripts/confirm.js" defer></script>
+</head>
+<body>
+
+  <%- include("partials/nav") %>
+
+  <main>
+
+    <span><%= question.category %></span>
+    <span class="<%= question.resolved ? 'resolved' : 'unresolved' %>">
+      <%= question.resolved ? "解決済み" : "未解決" %>
+    </span>
+
+    <h1><%= question.title %></h1>
+
+    <p>投稿者：<%= question.authorName %></p>
+
+    <pre><%= question.content %></pre>
+
+    <% if (currentUser && currentUser.id === question.userId) { %>
+
+      <a href="/questions/<%= question.id %>/edit">
+        編集する
+      </a>
+
+      <form action="/questions/<%= question.id %>/status" method="POST">
+
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+        <input
+          type="hidden"
+          name="status"
+          value="<%= question.resolved ? 'unresolved' : 'resolved' %>"
+        >
+
+        <button type="submit">
+          <%= question.resolved ? "未解決に戻す" : "解決済みにする" %>
+        </button>
+
+      </form>
+
+      <form
+        action="/questions/<%= question.id %>/delete"
+        method="POST"
+        data-confirm="質問と関連する回答をすべて削除しますか？"
+      >
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button type="submit">質問を削除</button>
+      </form>
+
+    <% } %>
+
+    <hr>
+
+    <h2>回答（<%= question.answers.length %>件）</h2>
+
+    <% if (question.answers.length === 0) { %>
+      <p>まだ回答がありません。</p>
+    <% } %>
+
+    <% question.answers.forEach(answer => { %>
+
+      <article class="<%= question.bestAnswerId === answer.id ? 'best-answer' : 'answer' %>">
+
+        <% if (question.bestAnswerId === answer.id) { %>
+          <strong>★ ベストアンサー</strong>
+        <% } %>
+
+        <p>回答者：<%= answer.authorName %></p>
+        <pre><%= answer.content %></pre>
+
+        <p>いいね：<%= answer._count.likes %>件</p>
+
+        <% if (currentUser) { %>
+
+          <form
+            action="/questions/<%= question.id %>/answers/<%= answer.id %>/like"
+            method="POST"
+          >
+
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+            <input
+              type="hidden"
+              name="action"
+              value="<%= answer.likes.length ? 'unlike' : 'like' %>"
+            >
+
+            <button type="submit">
+              <%= answer.likes.length ? "いいねを取り消す" : "♡ いいね" %>
+            </button>
+
+          </form>
+
+        <% } %>
+
+        <% if (
+          currentUser &&
+          currentUser.id === question.userId &&
+          question.bestAnswerId !== answer.id
+        ) { %>
+
+          <form
+            action="/questions/<%= question.id %>/best-answer"
+            method="POST"
+          >
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <input type="hidden" name="answerId" value="<%= answer.id %>">
+            <button type="submit">ベストアンサーにする</button>
+          </form>
+
+        <% } %>
+
+        <% if (currentUser && currentUser.id === answer.userId) { %>
+
+          <form
+            action="/questions/<%= question.id %>/answers/<%= answer.id %>/delete"
+            method="POST"
+            data-confirm="この回答を削除しますか？"
+          >
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button type="submit">回答を削除</button>
+          </form>
+
+        <% } %>
+
+      </article>
+
+      <hr>
+
+    <% }) %>
+
+    <% if (currentUser) { %>
+
+      <h2>回答する</h2>
+
+      <form action="/questions/<%= question.id %>/answers" method="POST">
+
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+        <label for="content">回答内容</label>
+
+        <textarea
+          id="content"
+          name="content"
+          rows="6"
+          maxlength="5000"
+          required
+        ></textarea>
+
+        <button type="submit">回答を投稿</button>
+
+      </form>
+
+    <% } else { %>
+
+      <p>
+        回答するには<a href="/auth/login">ログイン</a>してください。
+      </p>
+
+    <% } %>
+
+    <p><a href="/">一覧へ戻る</a></p>
+
+  </main>
+
+</body>
+</html>

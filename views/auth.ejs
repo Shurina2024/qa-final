@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= mode === "register" ? "新規登録" : "ログイン" %></title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+
+  <h1><%= mode === "register" ? "新規登録" : "ログイン" %></h1>
+
+  <% if (error) { %>
+    <p role="alert"><%= error %></p>
+  <% } %>
+
+  <form action="/auth/<%= mode %>" method="POST">
+
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <label for="username">ユーザー名</label>
+    <input
+      id="username"
+      type="text"
+      name="username"
+      minlength="3"
+      maxlength="20"
+      pattern="[a-zA-Z0-9_]{3,20}"
+      autocomplete="username"
+      required
+    >
+
+    <br>
+
+    <label for="password">パスワード</label>
+    <input
+      id="password"
+      type="password"
+      name="password"
+      minlength="15"
+      maxlength="72"
+      autocomplete="<%= mode === 'register' ? 'new-password' : 'current-password' %>"
+      required
+    >
+
+    <p>ユーザー名：半角英数字とアンダーバーで3〜20文字</p>
+    <p>パスワード：15文字以上、72バイト以内</p>
+
+    <button type="submit">
+      <%= mode === "register" ? "登録する" : "ログイン" %>
+    </button>
+
+  </form>
+
+  <% if (mode === "register") { %>
+    <a href="/auth/login">ログインはこちら</a>
+  <% } else { %>
+    <a href="/auth/register">新規登録はこちら</a>
+  <% } %>
+
+  <p><a href="/">トップページへ戻る</a></p>
+
+</body>
+</html>
